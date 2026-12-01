@@ -9,6 +9,8 @@ from models.atendimento import Atendimento
 from dao_json.atendimentodao import AtendimentoDAO
 from models.profissional import Profissional
 from dao_json.profissionaldao import ProfissionalDAO
+from models.vacina import Vacina
+from dao_json.vacinadao import VacinaDAO
 
 class Service:
 
@@ -108,6 +110,26 @@ class Service:
     @staticmethod
     def servico_excluir(id):
         ServicoDAO().excluir(id)
+
+    @staticmethod
+    def vacina_inserir(nome, preco):
+        VacinaDAO().inserir(Vacina(0, nome, preco))
+
+    @staticmethod
+    def vacina_listar():
+        return VacinaDAO().listar()
+
+    @staticmethod
+    def vacina_listar_id(id):
+        return VacinaDAO().listar_id(id)
+
+    @staticmethod
+    def vacina_atualizar(id, nome, preco):
+        VacinaDAO().atualizar(Vacina(id, nome, preco))
+
+    @staticmethod
+    def vacina_excluir(id):
+        VacinaDAO().excluir(id)
 
     @staticmethod
     def _validar_conflito_horario(data, id_profissional, horario_id=None):
@@ -230,6 +252,18 @@ class Service:
         return sorted(horarios, key=lambda h: h.get_data())
 
     @staticmethod
+    def horario_listar_agenda_semana():
+        hoje = datetime.date.today()
+        ultimo_dia = hoje + datetime.timedelta(days=6)
+        horarios = [
+            horario
+            for horario in Service.horario_listar()
+            if hoje <= horario.get_data().date() <= ultimo_dia
+            and horario.get_id_cliente() not in [0, None]
+        ]
+        return sorted(horarios, key=lambda horario: horario.get_data())
+
+    @staticmethod
     def horario_visualizar_meus_servicos(id_cliente):
         horarios = [
             h for h in Service.horario_listar()
@@ -305,6 +339,40 @@ class Service:
         return [
             (profissional, totais[profissional.get_id()])
             for profissional in profissionais
+        ]
+
+    @staticmethod
+    def atendimento_totalizar_por_servico_profissional(
+        id_profissional, data_inicio, data_fim
+    ):
+        if data_inicio > data_fim:
+            raise ValueError(
+                "A data inicial deve ser anterior ou igual à data final."
+            )
+
+        servicos = Service.servico_listar()
+        totais = {servico.get_id(): 0 for servico in servicos}
+        horarios = {
+            horario.get_id(): horario
+            for horario in Service.horario_listar()
+            if horario.get_id_profissional() == id_profissional
+        }
+
+        for atendimento in Service.atendimento_listar():
+            if not data_inicio <= atendimento.get_data().date() <= data_fim:
+                continue
+
+            horario = horarios.get(atendimento.get_id_horario())
+            if horario is None:
+                continue
+
+            id_servico = horario.get_id_servico()
+            if id_servico in totais:
+                totais[id_servico] += 1
+
+        return [
+            (servico, totais[servico.get_id()])
+            for servico in servicos
         ]
 
     @staticmethod

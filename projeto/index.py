@@ -15,9 +15,13 @@ from templates.visualizarminhaagendaui import VisualizarMinhaAgendaUI
 from templates.confirmarservicoui import ConfirmarServicoUI
 from templates.listarhorariosconfirmadoshojeui import ListarHorariosConfirmadosHojeUI
 from templates.listaragendaprofissionalui import ListarAgendaProfissionalUI
+from templates.mostraragendasemanaui import MostrarAgendaSemanaUI
 from templates.totalizaratendimentosprofissionaisui import (
     TotalizarAtendimentosProfissionaisUI,
 )
+from templates.totalizarmeusatendimentosui import TotalizarMeusAtendimentosUI
+from templates.mostrarvacinasui import MostrarVacinasUI
+from templates.mantervacinaui import ManterVacinaUI
 from service import Service
 
 
@@ -25,16 +29,22 @@ class IndexUI:
 
     @staticmethod
     def menu_visitante():
-        op = st.sidebar.selectbox("Menu", ["Entrar no Sistema", "Abrir Conta"])
+        op = st.sidebar.selectbox(
+            "Menu",
+            ["Entrar no Sistema", "Abrir Conta", "Vacinas Disponíveis"],
+        )
         if op == "Entrar no Sistema":
             LoginUI.main()
         if op == "Abrir Conta":
             AbrirContaUI.main()
+        if op == "Vacinas Disponíveis":
+            MostrarVacinasUI.main()
 
     @staticmethod
     def menu_cliente():
         op = st.sidebar.selectbox(
-            "Menu", ["Meus Dados", "Agendar Serviço", "Meus Serviços"]
+            "Menu",
+            ["Meus Dados", "Agendar Serviço", "Meus Serviços", "Vacinas Disponíveis"],
         )
         if op == "Meus Dados":
             PerfilClienteUI.main()
@@ -42,6 +52,8 @@ class IndexUI:
             AgendarServicoUI.main()
         if op == "Meus Serviços":
             VisualizarMeusServicosUI.main()
+        if op == "Vacinas Disponíveis":
+            MostrarVacinasUI.main()
 
     @staticmethod
     def menu_profissional():
@@ -52,6 +64,8 @@ class IndexUI:
                 "Abrir Minha Agenda",
                 "Minha Agenda",
                 "Confirmar Serviço",
+                "Totalizar Meus Atendimentos",
+                "Vacinas Disponíveis",
             ],
         )
         if op == "Meus Dados":
@@ -62,6 +76,10 @@ class IndexUI:
             VisualizarMinhaAgendaUI.main()
         if op == "Confirmar Serviço":
             ConfirmarServicoUI.main()
+        if op == "Totalizar Meus Atendimentos":
+            TotalizarMeusAtendimentosUI.main()
+        if op == "Vacinas Disponíveis":
+            MostrarVacinasUI.main()
 
     @staticmethod
     def menu_admin():
@@ -73,8 +91,10 @@ class IndexUI:
                 "Horários",
                 "Profissionais",
                 "Atendimentos",
+                "Vacinas",
                 "Horários Confirmados Hoje",
                 "Agenda do Profissional",
+                "Agenda da Semana",
                 "Totalizar Atendimentos dos Profissionais",
             ],
         )
@@ -88,10 +108,14 @@ class IndexUI:
             ManterProfissionalUI.main()
         if op == "Atendimentos":
             ManterAtendimentoUI.main()
+        if op == "Vacinas":
+            ManterVacinaUI.main()
         if op == "Horários Confirmados Hoje":
             ListarHorariosConfirmadosHojeUI.main()
         if op == "Agenda do Profissional":
             ListarAgendaProfissionalUI.main()
+        if op == "Agenda da Semana":
+            MostrarAgendaSemanaUI.main()
         if op == "Totalizar Atendimentos dos Profissionais":
             TotalizarAtendimentosProfissionaisUI.main()
 

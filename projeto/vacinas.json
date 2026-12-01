@@ -1,0 +1,17 @@
+[
+  {
+    "id": 1,
+    "nome": "Qdenga (TAK-003)",
+    "preco": 100.0
+  },
+  {
+    "id": 3,
+    "nome": "Coronavac",
+    "preco": 350.0
+  },
+  {
+    "id": 4,
+    "nome": "HPV",
+    "preco": 450.0
+  }
+]
