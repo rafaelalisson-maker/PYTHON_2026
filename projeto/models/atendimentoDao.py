@@ -1,7 +1,6 @@
 from dao_sql.dao import DAO
 from models.atendimento import Atendimento
 
-
 class AtendimentoDAO(DAO):
     tabela = "atendimento"
     colunas = (

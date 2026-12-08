@@ -1,4 +1,5 @@
 import datetime
+from zoneinfo import ZoneInfo
 from models.cliente import Cliente
 from dao_sql.clientedao import ClienteDAO
 from models.servico import Servico
@@ -194,7 +195,9 @@ class Service:
 
     @staticmethod
     def horario_listar_disponiveis(id_profissional):
-        agora = datetime.datetime.now()
+        agora = datetime.datetime.now(
+            ZoneInfo("America/Sao_Paulo")
+        ).replace(tzinfo=None)
         horarios = [
             h for h in Service.horario_listar()
             if h.get_data() >= agora

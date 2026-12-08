@@ -15,9 +15,12 @@ class PerfilProfissionalUI:
         especialidade = st.text_input("Informe a nova especialidade", op.get_especialidade())
         senha = st.text_input("Informe a nova senha", op.get_senha(),type="password")
         if op.get_foto():
+            st.caption("Foto do perfil")
             st.image(op.get_foto(), width=150)
+        else:
+            st.info("Nenhuma foto de perfil cadastrada.")
         arquivo_foto = st.file_uploader(
-            "Nova foto",
+            "Alterar foto do perfil",
             type=["jpg", "jpeg", "png", "webp"],
             key=f"perfil_profissional_foto_{op.get_id()}",
         )

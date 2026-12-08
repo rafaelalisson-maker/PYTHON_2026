@@ -1,6 +1,5 @@
 import math
 
-
 class Vacina:
     def __init__(self, id, nome, preco):
         self.set_id(id)

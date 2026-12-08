@@ -1,6 +1,5 @@
 import base64
 
-
 class Profissional:
     def __init__(self, id, nome, email, especialidade, senha, foto=None):
         self.set_id(id)

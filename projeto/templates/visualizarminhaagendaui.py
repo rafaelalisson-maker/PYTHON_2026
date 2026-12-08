@@ -1,6 +1,5 @@
 
 import streamlit as st
-import pandas as pd
 from service import Service
 
 
@@ -21,8 +20,6 @@ class VisualizarMinhaAgendaUI:
             st.info("Nenhum horário cadastrado.")
             return
 
-        dados = []
-
         for horario in horarios:
             cliente = Service.cliente_listar_id(
                 horario.get_id_cliente()
@@ -30,25 +27,44 @@ class VisualizarMinhaAgendaUI:
             servico = Service.servico_listar_id(
                 horario.get_id_servico()
             )
+            cliente_agendado = (
+                cliente
+                if cliente and horario.get_id_cliente() not in [0, None]
+                else None
+            )
 
-            dados.append({
-                "ID": horario.get_id(),
-                "Data e horário": horario.get_data().strftime(
-                    "%d/%m/%Y %H:%M"
-                ),
-                "Cliente": (
-                    cliente.get_nome()
-                    if cliente and horario.get_id_cliente() not in [0, None]
-                    else "Disponível"
-                ),
-                "Serviço": (
-                    servico.get_descricao()
-                    if servico and horario.get_id_servico() not in [0, None]
-                    else "Não definido"
-                ),
-                "Confirmado": (
-                    "Sim" if horario.get_confirmado() else "Não"
-                )
-            })
+            with st.container(border=True):
+                coluna_foto, coluna_dados = st.columns([1, 4])
+                with coluna_foto:
+                    if cliente_agendado and cliente_agendado.get_foto():
+                        st.image(cliente_agendado.get_foto(), width=100)
+                    else:
+                        st.caption("Sem foto")
 
-        st.dataframe(pd.DataFrame(dados), hide_index=True)
+                with coluna_dados:
+                    st.caption(f"Horário #{horario.get_id()}")
+                    st.write(
+                        "**Cliente:** "
+                        + (
+                            cliente_agendado.get_nome()
+                            if cliente_agendado
+                            else "Disponível"
+                        )
+                    )
+                    st.write(
+                        "**Data e horário:** "
+                        + horario.get_data().strftime("%d/%m/%Y %H:%M")
+                    )
+                    st.write(
+                        "**Serviço:** "
+                        + (
+                            servico.get_descricao()
+                            if servico
+                            and horario.get_id_servico() not in [0, None]
+                            else "Não definido"
+                        )
+                    )
+                    st.write(
+                        "**Confirmado:** "
+                        + ("Sim" if horario.get_confirmado() else "Não")
+                    )

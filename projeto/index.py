@@ -16,9 +16,7 @@ from templates.confirmarservicoui import ConfirmarServicoUI
 from templates.listarhorariosconfirmadoshojeui import ListarHorariosConfirmadosHojeUI
 from templates.listaragendaprofissionalui import ListarAgendaProfissionalUI
 from templates.mostraragendasemanaui import MostrarAgendaSemanaUI
-from templates.totalizaratendimentosprofissionaisui import (
-    TotalizarAtendimentosProfissionaisUI,
-)
+from templates.totalizaratendimentosprofissionaisui import TotalizarAtendimentosProfissionaisUI
 from templates.totalizarmeusatendimentosui import TotalizarMeusAtendimentosUI
 from templates.mostrarvacinasui import MostrarVacinasUI
 from templates.mantervacinaui import ManterVacinaUI

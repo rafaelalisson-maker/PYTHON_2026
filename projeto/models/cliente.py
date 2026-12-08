@@ -1,6 +1,5 @@
 import base64
 
-
 class Cliente:
     def __init__(self, id, nome, email, fone, senha, foto=None):
         self.set_id(id)

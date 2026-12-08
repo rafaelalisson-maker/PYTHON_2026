@@ -10,7 +10,8 @@ class AgendarServicoUI:
         else:
             profissional = st.selectbox("Informe o profissional", profs)
             horarios = Service.horario_listar_disponiveis(profissional.get_id())
-            if len(horarios) == 0: st.write("Nenhum horário disponível")
+            if len(horarios) == 0:
+                st.info("Nenhum horário futuro disponível para este profissional.")
             else:
                 horario = st.selectbox("Informe o horário", horarios)
                 servicos = Service.servico_listar()
